@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-rosa: #FF0077;
+  --color-brand-amarelo: #FCE048;
+  --color-brand-verde: #00E677;
+  --color-brand-laranja: #FFA211;
+  --color-brand-azul: #00C8EC;
+  --color-brand-roxo: #7D00FF;
+
+  --color-background: #0A0A0F;
+  --color-foreground: #FFFFFF;
+
+  --color-card: #15151F;
+  --color-card-foreground: #FFFFFF;
+
+  --color-popover: #15151F;
+  --color-popover-foreground: #FFFFFF;
+
+  --color-primary: #FF0077;
+  --color-primary-foreground: #FFFFFF;
+
+  --color-secondary: #27273F;
+  --color-secondary-foreground: #FFFFFF;
+
+  --color-muted: #1E1E2D;
+  --color-muted-foreground: #A1A1AA;
+
+  --color-accent: #27273F;
+  --color-accent-foreground: #FFFFFF;
+
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+
+  --color-border: #232333;
+  --color-input: #232333;
+  --color-ring: #FF0077;
+
+  --radius-lg: 20px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+
+  --font-sans: "Zalando Sans", Arial, sans-serif;
+
+  --animate-aurora: aurora 60s linear infinite;
+  
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Zalando Sans';
+    src: url('/fonts/ZalandoSans-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Zalando Sans';
+    src: url('/fonts/ZalandoSans-Italic-VariableFont_wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Zalando Sans Expanded';
+    src: url('/fonts/ZalandoSansExpanded-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Zalando Sans SemiExpanded';
+    src: url('/fonts/ZalandoSansSemiExpanded-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Utilitários globais do Design System (Botões/Badges etc) */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 font-sans font-bold text-[0.938rem] tracking-[0.02em] rounded-full cursor-pointer transition-all duration-300 relative overflow-hidden whitespace-nowrap select-none active:scale-95 focus-visible:outline-2 focus-visible:outline-blue-500 focus-visible:outline-offset-2;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-brand-rosa), var(--color-brand-roxo), var(--color-brand-azul));
+    background-size: 200% 200%;
+    @apply text-white border-none shadow-[0_4px_16px_rgba(255,0,119,0.25)];
+  }
+  .btn-primary:hover {
+    background: linear-gradient(315deg, var(--color-brand-rosa), var(--color-brand-roxo), var(--color-brand-azul));
+    background-size: 200% 200%;
+    @apply shadow-[0_6px_24px_rgba(125,0,255,0.35)] -translate-y-[1px];
+  }
+}
+
